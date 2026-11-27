@@ -14,7 +14,6 @@
     "sourceMap": true,
     "strict": true,
     "ignoreDeprecations": "6.0",
-    "target": "es3",
     "removeComments": true,
   }
 }

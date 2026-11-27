@@ -23,6 +23,8 @@
         "lastAutoStatus": false,
         "startsWith": false,
         "notation": true,
+        "SETDEX": false,
+        "ITEM_SPRITENUM": false,
         "SETDEX_CHAMPIONS": false,
         "SETDEX_SV": false,
         "SETDEX_RC": false,

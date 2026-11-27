@@ -108,6 +108,11 @@ function statToLegacyStat(stat, gen) {
 	}
 }
 
+// RC species first so RC stats/types are used, then S/V for species RC removed
+function importSpecies(name) {
+	return calc.SPECIES[10][name] || calc.SPECIES[9][name];
+}
+
 function findSpecies(row) {
 	row = row.split(/[()@]/);
 	// Skip if the row contains the ability As One (Spectrier / Glastrier),
@@ -117,7 +122,7 @@ function findSpecies(row) {
 	var offset;
 	for (var j = 0; j < row.length && offset === undefined; j++) {
 		name = checkExceptionsImport(row[j].trim());
-		if (calc.SPECIES[9][name] !== undefined) offset = j;
+		if (importSpecies(name) !== undefined) offset = j;
 	}
 	return {name: name, offset: offset};
 }
@@ -134,7 +139,7 @@ function getItem(currentRow, j) {
 	var item;
 	for (; j < currentRow.length; j++) {
 		item = currentRow[j].trim();
-		if (calc.ITEMS[9].indexOf(item) !== -1) return item;
+		if (calc.ITEMS[10].indexOf(item) !== -1 || calc.ITEMS[9].indexOf(item) !== -1) return item;
 	}
 }
 
@@ -192,7 +197,7 @@ function getStats(currentPoke, rows, x) {
 			break;
 		case 'Ability':
 			ability = currentRow[1] ? currentRow[1].trim() : '';
-			if (calc.ABILITIES[9].indexOf(ability) !== -1) currentPoke.ability = ability;
+			if (calc.ABILITIES[10].indexOf(ability) !== -1 || calc.ABILITIES[9].indexOf(ability) !== -1) currentPoke.ability = ability;
 			break;
 		case 'Tera Type':
 			teraType = currentRow[1] ? currentRow[1].trim() : '';
@@ -291,28 +296,13 @@ function addToDex(poke) {
 }
 
 function updateDex(customsets) {
+	// SETDEX covers every gen, including RC (SETDEX[10]), which has no named SETDEX_* global
 	for (var pokemon in customsets) {
 		for (var moveset in customsets[pokemon]) {
-			if (!SETDEX_CHAMPIONS[pokemon]) SETDEX_CHAMPIONS[pokemon] = {};
-			SETDEX_CHAMPIONS[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_SV[pokemon]) SETDEX_SV[pokemon] = {};
-			SETDEX_SV[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_SS[pokemon]) SETDEX_SS[pokemon] = {};
-			SETDEX_SS[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_SM[pokemon]) SETDEX_SM[pokemon] = {};
-			SETDEX_SM[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_XY[pokemon]) SETDEX_XY[pokemon] = {};
-			SETDEX_XY[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_BW[pokemon]) SETDEX_BW[pokemon] = {};
-			SETDEX_BW[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_DPP[pokemon]) SETDEX_DPP[pokemon] = {};
-			SETDEX_DPP[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_ADV[pokemon]) SETDEX_ADV[pokemon] = {};
-			SETDEX_ADV[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_GSC[pokemon]) SETDEX_GSC[pokemon] = {};
-			SETDEX_GSC[pokemon][moveset] = customsets[pokemon][moveset];
-			if (!SETDEX_RBY[pokemon]) SETDEX_RBY[pokemon] = {};
-			SETDEX_RBY[pokemon][moveset] = customsets[pokemon][moveset];
+			for (var g = 0; g < SETDEX.length; g++) {
+				if (!SETDEX[g][pokemon]) SETDEX[g][pokemon] = {};
+				SETDEX[g][pokemon][moveset] = customsets[pokemon][moveset];
+			}
 		}
 	}
 	localStorage.customsets = JSON.stringify(customsets);
@@ -328,7 +318,7 @@ function addSets(pokes, name) {
 		species = findSpecies(rows[i]);
 		if (species.offset !== undefined) {
 			currentRow = rows[i].split(/[()@]/);
-			currentPoke = JSON.parse(JSON.stringify(calc.SPECIES[9][species.name]));
+			currentPoke = JSON.parse(JSON.stringify(importSpecies(species.name)));
 			currentPoke.name = species.name;
 			currentPoke.gender = getGender(currentRow, species.offset + 1);
 			currentPoke.item = getItem(currentRow, species.offset + 1);

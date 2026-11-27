@@ -756,3 +756,41 @@ table.field {
     top: 0;
     margin-top: 2px;
 }
+
+/* Sprite of the selected Pokémon, top-right of each Pokémon box, with the held item's icon
+   in its bottom-right corner like Pokepaste (see js/sprites.js) */
+.info-group.top {
+    position: relative;
+}
+.poke-sprite {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 96px;
+    height: 96px;
+    pointer-events: none;
+}
+.poke-sprite-mon {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+.poke-sprite .poke-sprite-item { /* beats ".poke-info span", which sets width: 2.5em */
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    height: 24px;
+    background: url(https://play.pokemonshowdown.com/sprites/itemicons-sheet.png) no-repeat;
+}
+
+/* Field panel "Show more / Show less" (see js/field_toggle.js). !important because the
+   gen switcher shows and hides these rows with inline styles. */
+.field-collapsed {
+    display: none !important;
+}
+.field-more-row td {
+    text-align: center;
+    padding: 4px 0;
+}
