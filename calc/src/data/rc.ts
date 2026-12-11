@@ -6419,7 +6419,8 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 40
 	},
 	"Aerial Ace": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 130
 	},
 	"Air Slash": {
 		"bp": 80
@@ -6431,6 +6432,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 75,
 		"type": "Water",
 		"category": "Physical",
+		"maxPower": 130,
 		"target": "normal",
 		"makesContact": true,
 		"isBite": true
@@ -6448,6 +6450,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 90,
 		"type": "Dark",
 		"category": "Special",
+		"maxPower": 130,
 		"target": "normal"
 	},
 	"Barrage": {
@@ -6457,6 +6460,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 	},
 	"Beak Blast": {
 		"bp": 120,
+		"maxPower": 140,
 		"priority": -3
 	},
 	"Blaze Kick": {
@@ -6466,6 +6470,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 90,
 		"type": "Water",
 		"category": "Special",
+		"maxPower": 130,
 		"drain": [
 			1,
 			2
@@ -6476,12 +6481,14 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 80
 	},
 	"Bulldoze": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 130
 	},
 	"Buzzy Buzz": {
 		"bp": 90,
 		"type": "Electric",
 		"category": "Special",
+		"maxPower": 130,
 		"secondaries": true,
 		"target": "normal"
 	},
@@ -6492,6 +6499,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 20,
 		"type": "Ice",
 		"category": "Physical",
+		"maxPower": 90,
 		"secondaries": true,
 		"target": "normal",
 		"makesContact": true,
@@ -6511,7 +6519,8 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"priority": -5
 	},
 	"Cross Poison": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 90
 	},
 	"Crush Claw": {
 		"bp": 80,
@@ -6519,7 +6528,8 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 	},
 	"Cut": {
 		"bp": 70,
-		"type": "Steel"
+		"type": "Steel",
+		"maxPower": 120
 	},
 	"Dire Claw": {
 		"isSlicing": true
@@ -6553,12 +6563,14 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 	"Flash": {
 		"bp": 60,
 		"type": "Electric",
+		"maxPower": 110,
 		"category": "Special"
 	},
 	"Floaty Fall": {
 		"bp": 90,
 		"type": "Flying",
 		"category": "Physical",
+		"maxPower": 130,
 		"secondaries": true,
 		"target": "normal",
 		"makesContact": true
@@ -6570,6 +6582,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 90,
 		"type": "Ice",
 		"category": "Special",
+		"maxPower": 130,
 		"target": "normal"
 	},
 	"Fury Attack": {
@@ -6582,12 +6595,14 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 80
 	},
 	"Glaciate": {
-		"bp": 100
+		"bp": 100,
+		"maxPower": 130
 	},
 	"Glitzy Glow": {
 		"bp": 90,
 		"type": "Psychic",
 		"category": "Special",
+		"maxPower": 130,
 		"target": "normal"
 	},
 	"Grassy Glide": {
@@ -6606,7 +6621,8 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"isKick": true
 	},
 	"Infernal Parade": {
-		"bp": 65
+		"bp": 65,
+		"maxPower": 120
 	},
 	"Jump Kick": {
 		"isKick": true
@@ -6618,23 +6634,28 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"isKick": true
 	},
 	"Magical Leaf": {
-		"bp": 75
+		"bp": 75,
+		"maxPower": 130
 	},
 	"Magnet Bomb": {
 		"bp": 90,
+		"maxPower": 130,
 		"category": "Special"
 	},
 	"Mega Drain": {
-		"bp": 65
+		"bp": 65,
+		"maxPower": 120
 	},
 	"Mega Kick": {
 		"bp": 100,
 		"type": "Fighting",
+		"maxPower": 90,
 		"isKick": true
 	},
 	"Mega Punch": {
 		"bp": 90,
-		"type": "Fighting"
+		"type": "Fighting",
+		"maxPower": 90
 	},
 	"Metal Claw": {
 		"isSlicing": true
@@ -6643,10 +6664,12 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"priority": -5
 	},
 	"Mountain Gale": {
-		"bp": 120
+		"bp": 120,
+		"maxPower": 140
 	},
 	"Mud Bomb": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 130
 	},
 	"Mud Shot": {
 		"bp": 60
@@ -6658,25 +6681,29 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 80
 	},
 	"Night Slash": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 130
 	},
 	"Order Up": {
 		"isPulse": false
 	},
 	"Parabolic Charge": {
-		"bp": 75
+		"bp": 75,
+		"maxPower": 130
 	},
 	"Pika Papow": {
 		"bp": 0,
 		"type": "Electric",
 		"category": "Special",
+		"maxPower": 100,
 		"target": "normal"
 	},
 	"Power Gem": {
 		"bp": 90
 	},
 	"Present": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 130
 	},
 	"Pyro Ball": {
 		"isKick": true
@@ -6700,7 +6727,8 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 80
 	},
 	"Rock Smash": {
-		"bp": 60
+		"bp": 60,
+		"maxPower": 80
 	},
 	"Rolling Kick": {
 		"isKick": true
@@ -6709,26 +6737,31 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 95,
 		"type": "Rock",
 		"category": "Physical",
+		"maxPower": 130,
 		"target": "normal"
 	},
 	"Sappy Seed": {
 		"bp": 90,
 		"type": "Grass",
 		"category": "Physical",
+		"maxPower": 130,
 		"target": "normal"
 	},
 	"Shadow Claw": {
 		"bp": 80,
+		"maxPower": 130,
 		"isSlicing": true
 	},
 	"Shadow Punch": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 130
 	},
 	"Shell Trap": {
 		"priority": -3
 	},
 	"Shock Wave": {
-		"bp": 75
+		"bp": 75,
+		"maxPower": 130
 	},
 	"Signal Beam": {
 		"bp": 80
@@ -6737,15 +6770,18 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 90,
 		"type": "Fire",
 		"category": "Physical",
+		"maxPower": 130,
 		"secondaries": true,
 		"target": "normal",
 		"makesContact": true
 	},
 	"Slash": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 130
 	},
 	"Smart Strike": {
 		"bp": 80,
+		"maxPower": 130,
 		"isSlicing": true
 	},
 	"Snap Trap": {
@@ -6754,12 +6790,14 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 	},
 	"Snipe Shot": {
 		"bp": 70,
+		"maxPower": 120,
 		"willCrit": true
 	},
 	"Sparkly Swirl": {
 		"bp": 90,
 		"type": "Fairy",
 		"category": "Special",
+		"maxPower": 130,
 		"target": "normal"
 	},
 	"Spike Cannon": {
@@ -6775,6 +6813,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 80,
 		"type": "Rock",
 		"category": "Physical",
+		"maxPower": 130,
 		"secondaries": true,
 		"target": "normal"
 	},
@@ -6782,11 +6821,13 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 90,
 		"type": "Water",
 		"category": "Special",
+		"maxPower": 130,
 		"secondaries": true,
 		"target": "allAdjacentFoes"
 	},
 	"Steel Wing": {
-		"bp": 80
+		"bp": 80,
+		"maxPower": 130
 	},
 	"Stomp": {
 		"isKick": true
@@ -6797,6 +6838,9 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 	},
 	"Strength": {
 		"type": "Rock"
+	},
+	"Struggle": {
+		"maxPower": 100
 	},
 	"Tag Out": {
 		"bp": 0,
@@ -6817,6 +6861,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 70,
 		"type": "Water",
 		"category": "Physical",
+		"maxPower": 120,
 		"secondaries": true,
 		"target": "normal",
 		"makesContact": true
@@ -6833,6 +6878,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 	},
 	"Trop Kick": {
 		"bp": 85,
+		"maxPower": 130,
 		"isKick": true
 	},
 	"Twineedle": {
@@ -6842,6 +6888,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 0,
 		"type": "Normal",
 		"category": "Physical",
+		"maxPower": 100,
 		"target": "normal",
 		"makesContact": true
 	},
@@ -6849,6 +6896,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 80,
 		"type": "Grass",
 		"category": "Special",
+		"maxPower": 130,
 		"target": "normal"
 	},
 	"Vital Throw": {
@@ -6862,6 +6910,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 	},
 	"Wild Charge": {
 		"bp": 120,
+		"maxPower": 140,
 		"recoil": [
 			33,
 			100
@@ -6874,6 +6923,7 @@ export const RC_MOVES_PATCH: {[name: string]: DeepPartial<MoveData>} = {
 		"bp": 80,
 		"type": "Electric",
 		"category": "Physical",
+		"maxPower": 130,
 		"priority": 2,
 		"target": "normal",
 		"makesContact": true

@@ -80,8 +80,23 @@ const FLAG_MAP = {
 	sound: 'isSound', pulse: 'isPulse', slicing: 'isSlicing', wind: 'isWind',
 	kick: 'isKick',
 };
+// Max Move power, as RC-Showdown's sim/dex-moves.ts derives it: an explicit maxMove override,
+// else a table on the move's (RC) base power. Fighting/Poison Max Moves use a weaker table.
+function maxPowerOf(m) {
+	if (m.category === 'Status' || m.isZ || m.isMax || m.id === 'struggle') return undefined;
+	if (m.maxMove && m.maxMove.basePower) return m.maxMove.basePower;
+	const bp = m.basePower;
+	if (!bp) return 100;
+	const weak = m.type === 'Fighting' || m.type === 'Poison';
+	const table = weak ? [100, 95, 90, 85, 80, 75, 70] : [150, 140, 130, 120, 110, 100, 90];
+	const cutoffs = [150, 110, 75, 65, 55, 45];
+	for (let i = 0; i < cutoffs.length; i++) if (bp >= cutoffs[i]) return table[i];
+	return table[6];
+}
 function convertMove(m) {
 	const out = {bp: m.basePower || 0, type: m.type, category: m.category};
+	const maxPower = maxPowerOf(m);
+	if (maxPower) out.maxPower = maxPower;
 	if (m.priority) out.priority = m.priority;
 	if (m.multihit) out.multihit = m.multihit;
 	if (m.recoil) out.recoil = m.recoil;
@@ -105,7 +120,7 @@ for (const m of Object.values(forkMoves)) {
 		continue;
 	}
 	const patch = {};
-	for (const key of ['bp', 'type', 'priority', 'multihit', 'recoil', 'drain', 'willCrit',
+	for (const key of ['bp', 'type', 'maxPower', 'priority', 'multihit', 'recoil', 'drain', 'willCrit',
 		...Object.values(FLAG_MAP)]) {
 		const a = sv[key] === undefined ? (key === 'priority' ? 0 : undefined) : sv[key];
 		const b = rc[key] === undefined ? (key === 'priority' ? 0 : undefined) : rc[key];

@@ -824,7 +824,7 @@ $(".set-selector").change(function () {
 		} else {
 			formeObj.hide();
 		}
-		if (gen === 8 && pokemon.canGigantamax) {
+		if ((gen === 8 || gen === 10) && pokemon.canGigantamax) {
 			pokeObj.find(".gmaxToggle").parent().show();
 		} else {
 			pokeObj.find(".gmaxToggle").parent().hide();
