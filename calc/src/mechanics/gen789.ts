@@ -654,6 +654,8 @@ export function calculateSMSSSV(
     attacker.hasStatus('brn') &&
     move.category === 'Physical' &&
     !attacker.hasAbility('Guts') &&
+    // RC: Flare Boost ignores the burn Attack drop
+    !(gen.num === 10 && attacker.hasAbility('Flare Boost')) &&
     !move.named('Facade');
   desc.isBurned = applyBurn;
   const finalMods = calculateFinalModsSMSSSV(
@@ -1443,7 +1445,7 @@ export function calculateAtModsSMSSSV(
     desc.attackerAbility = attacker.ability;
   } else if (
     (attacker.hasAbility('Guts') && attacker.status && move.category === 'Physical') ||
-    // RC: Flare Boost boosts both attacking stats while burned (burn still halves physical)
+    // RC: Flare Boost boosts both attacking stats while burned (burn drop: see applyBurn)
     (isRC && attacker.hasAbility('Flare Boost') && attacker.hasStatus('brn')) ||
     (isRC && attacker.hasAbility('Adrenaline') && attacker.curHP() <= attacker.maxHP() / 2) ||
     (!isRC && attacker.curHP() <= attacker.maxHP() / 3 &&
